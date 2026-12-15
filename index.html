@@ -1,1 +1,29 @@
-<!DOCTYPE html><meta charset="utf-8"><title>観測記録の健康診断（準備中）</title><p>準備中</p>
+﻿<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>観測記録の健康診断 | ダミーデータによる試作</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data/dashboard.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">ダミーデータによる試作 <span>RC 3階・20 Hz・3チャンネル</span></div>
+<h1>観測記録の健康診断</h1><p>溜まった記録から使える時間を選び、建物の固有振動数の推移にまとめる。</p></header>
+<section class="numbers" id="numbers" aria-label="全期間の要約"></section>
+<section class="quality-section">
+<div class="section-head"><h2>01　記録の品質</h2><div class="controls"><label for="day">表示期間</label> <select id="day"><option value="all">10日間すべて</option></select></div></div>
+<div class="legend"><span><i class="good"></i>使える</span><span><i class="warn"></i>要確認</span><span><i class="bad"></i>使えない</span><span class="muted">1時間ごとに5分を収録</span></div>
+<div id="quality"></div><p id="selection" class="selection" aria-live="polite">帯を選ぶと、日時・チャンネル・判定理由を表示する。</p>
+</section>
+<section class="frequency-section"><div class="section-head"><h2>02　固有振動数の推移</h2><span id="frequency-note" class="muted"></span></div>
+<div id="frequency"></div>
+<p id="assumption" class="footnote"></p></section>
+<section class="review-section"><div class="section-head"><h2>03　人が確かめる時間</h2><div class="controls"><label for="filter">絞り込み</label> <select id="filter"><option value="all">すべて</option><option value="1">要確認</option><option value="2">使えない</option></select><a href="data/dashboard.json" download>集計JSON</a></div></div>
+<div class="table-scroll"><table><caption id="review-caption">表1　品質点検で保留した記録</caption><thead><tr><th scope="col">日時</th><th scope="col">チャンネル</th><th scope="col">判定</th><th scope="col">理由</th></tr></thead><tbody id="reviews"></tbody></table></div>
+<p id="evaluation" class="footnote"></p></section>
+<section class="processing"><details><summary>04　処理の記録 <span id="version"></span></summary><div id="processing"></div></details></section>
+<footer>実データへの適用前に、ファイル形式・センサーのレンジ・保留条件を先生と確かめる。損傷判定や警報には使わない。</footer>
+<noscript>表示にはJavaScriptが必要。集計値は data/dashboard.json に保存してある。</noscript>
+</main>
+</body></html>
